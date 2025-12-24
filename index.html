@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平安夜快乐 | 圣诞祝福</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // Tailwind 自定义配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        christmas: {
+                            red: '#D32F2F',
+                            green: '#2E7D32',
+                            gold: '#FFC107',
+                            snow: '#F5F5F5',
+                            night: '#1A202C'
+                        }
+                    },
+                    fontFamily: {
+                        christmas: ['Mountains of Christmas', 'cursive'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .snowflake {
+                animation: snowfall linear infinite;
+            }
+            .pulse-slow {
+                animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            .float {
+                animation: float 3s ease-in-out infinite;
+            }
+        }
+
+        /* 雪花飘落动画 */
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 引入圣诞字体 */
+        @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap');
+    </style>
+</head>
+<body class="bg-christmas-night min-h-screen overflow-x-hidden">
+    <!-- 雪花背景 -->
+    <div id="snow-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- 主内容区 -->
+    <div class="relative z-10 container mx-auto px-4 py-12 md:py-20 flex flex-col items-center justify-center min-h-screen">
+        <!-- 圣诞铃铛装饰 -->
+        <div class="absolute top-8 left-8 md:top-12 md:left-12 float">
+            <i class="fa fa-bell text-christmas-gold text-4xl md:text-6xl text-shadow animate-pulse"></i>
+        </div>
+        
+        <!-- 圣诞袜装饰 -->
+        <div class="absolute top-8 right-8 md:top-12 md:right-12 float" style="animation-delay: 1s;">
+            <i class="fa fa-gift text-christmas-red text-4xl md:text-6xl text-shadow animate-pulse"></i>
+        </div>
+
+        <!-- 标题区域 -->
+        <div class="text-center mb-10">
+            <h1 class="font-christmas text-[clamp(2.5rem,8vw,5rem)] font-bold text-christmas-gold text-shadow mb-4 animate-bounce">
+                平安夜快乐
+            </h1>
+            <p class="text-christmas-snow text-[clamp(1rem,3vw,1.5rem)] max-w-2xl mx-auto leading-relaxed">
+                愿温暖的灯火照亮你的夜晚，愿平安与幸福伴随你度过这个温馨的圣诞季，
+                愿所有美好与温柔都如约而至 ❤️
+            </p >
+        </div>
+
+        <!-- 圣诞树卡片 -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 md:p-10 w-full max-w-2xl border border-christmas-green/30 shadow-xl mb-12 transform hover:scale-105 transition-all duration-300">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <!-- 圣诞树图标 -->
+                <div class="christmas-tree text-christmas-green text-8xl md:text-9xl pulse-slow">
+                    <i class="fa fa-tree"></i>
+                </div>
+                
+                <!-- 祝福语 -->
+                <div class="text-christmas-snow">
+                    <h2 class="font-christmas text-3xl md:text-4xl mb-4 text-christmas-gold">
+                        温馨祝福
+                    </h2>
+                    <ul class="space-y-3 text-lg md:text-xl">
+                        <li class="flex items-center gap-2">
+                            <i class="fa fa-star text-christmas-gold"></i>
+                            <span>愿你今夜平安喜乐，岁岁年年无忧</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa fa-heart text-christmas-red"></i>
+                            <span>愿圣诞的钟声带给你无尽的喜悦</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fa fa-snowflake-o text-christmas-snow"></i>
+                            <span>愿飘落的雪花捎去我最真挚的祝福</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部装饰 -->
+        <div class="text-center text-christmas-snow/70 text-sm md:text-base">
+            <p>🎄 Merry Christmas Eve 🎄</p >
+            <p class="mt-2">愿平安永伴，温暖常在</p >
+        </div>
+    </div>
+
+    <script>
+        // 生成雪花效果
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            const snowflakeCount = 80; // 雪花数量
+            
+            // 清除现有雪花
+            container.innerHTML = '';
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                
+                // 随机雪花样式
+                const size = Math.random() * 10 + 5; // 雪花大小
+                const left = Math.random() * 100; // 水平位置
+                const duration = Math.random() * 10 + 10; // 飘落时长
+                const delay = Math.random() * 5; // 延迟开始
+                const opacity = Math.random() * 0.8 + 0.2; // 透明度
+                
+                // 设置雪花样式
+                snowflake.innerHTML = '<i class="fa fa-snowflake-o"></i>';
+                snowflake.className = 'snowflake absolute';
+                snowflake.style.cssText = `
+                    left: ${left}%;
+                    top: -10px;
+                    font-size: ${size}px;
+                    color: rgba(255, 255, 255, ${opacity});
+                    animation-duration: ${duration}s;
+                    animation-delay: ${delay}s;
+                `;
+                
+                container.appendChild(snowflake);
+            }
+        }
+
+        // 页面加载完成后生成雪花
+        window.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            
+            // 适配窗口大小变化重新生成雪花
+            window.addEventListener('resize', createSnowflakes);
+        });
+    </script>
+</body>
+</html>
